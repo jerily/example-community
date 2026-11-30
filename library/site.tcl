@@ -75,7 +75,7 @@ proc ::community::home {config store auth renderer request context params} {
     } trap {WEB WIKI} {message options} {
         return [::web::user::response [lindex [dict get $options -errorcode] 2] $message text/plain]
     }
-    set templates [dict create page.html.jinja [dict get $config master_template] home.html.jinja [::web::user::read_text [file join $root assets home.html.jinja]]]
+    set templates [dict create page.html.jinja [dict get $config master_template] home.html.jinja [::web::user::read_text [file join $root templates home.html.jinja]]]
     set fields [::web::user::text_fields [dict create title [dict get $item title] \
         markdown_html [{*}$renderer [dict get $item markdown]] \
         edit_url /wiki/_edit[dict get $item path]]]
