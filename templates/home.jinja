@@ -1,0 +1,34 @@
+{% extends "layout-yard.jinja" %}
+{% block body %}
+{% include "widgets.jinja" %}
+<section class="welcome">
+  <div>
+    <p class="kicker">{{ widget("yard_tagline") }} · Alderwick</p>
+    {{ widget("welcome") }}
+    <div class="invitations">
+      <a class="button" href="/wiki/first-visit">{{ widget("yard_visit") }} ↗</a>
+      {% if layout.member %}
+      <a href="/forum/new">{{ widget("yard_talk") }} →</a>
+      {% else %}
+      <a href="/user/register">{{ widget("yard_join") }} →</a>
+      {% endif %}
+    </div>
+  </div>
+  <img src="{{ ttrek_cdn['public/yard.svg'] or '/yard.svg' }}" width="520" height="520" alt="">
+</section>
+<section class="schedule">
+  <p class="kicker">{{ widget("yard_hours") }}</p>
+  {{ widget("schedule") }}
+</section>
+<div class="dispatches">
+  <section>
+    <h2><a href="/forum">{{ widget("yard_recent") }} ↗</a></h2>
+    {{ widget("conversations") }}
+    <a href="/forum/new">{{ widget("yard_talk") }} →</a>
+  </section>
+  <section>
+    <h2><a href="/blog">{{ widget("yard_news") }} ↗</a></h2>
+    {{ widget("posts") }}
+  </section>
+</div>
+{% endblock %}

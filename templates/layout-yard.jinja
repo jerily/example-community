@@ -1,0 +1,41 @@
+<!doctype html>
+{% include "widgets.jinja" %}
+<html lang="{{ layout.locale }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if title %}{{ title }} · {% endif %}Juniper Yard</title>
+  <link rel="icon" href="/yard.svg">
+  {% include "page-assets.jinja" %}
+</head>
+<body>
+  <a class="skip-link" href="#main">{{ widget("yard_skip") }}</a>
+  <header class="yard-header">
+    <a class="yard-brand" href="/"><span aria-hidden="true">✳</span> Juniper Yard</a>
+    <nav aria-label="Juniper Yard">
+      <a href="/forum">{{ widget("yard_forum") }}</a>
+      <a href="/wiki">{{ widget("yard_handbook") }}</a>
+      <a href="/blog">{{ widget("yard_journal") }}</a>
+    </nav>
+    <div class="yard-account">{{ widget("user/menu") }}</div>
+  </header>
+  <main id="main">
+    {% if layout.member and navigation %}
+    <nav class="libraries" aria-label="Files">
+      {% for link in navigation %}<a href="{{ link.href }}">{{ widget("yard_my_files") }}</a>{% endfor %}
+    </nav>
+    {% endif %}
+    {% block body %}{% endblock %}
+  </main>
+  <footer class="yard-footer">
+    <span>Juniper Yard · Alderwick</span>
+    <a href="/wiki/first-visit">{{ widget("yard_visit") }}</a>
+    <form action="/prefs" method="post" class="languages" aria-label="Language">
+      <input type="hidden" name="key" value="locale">
+      <button name="unset" value="1" lang="en" aria-pressed="{{ 'true' if layout.locale == 'en' else 'false' }}">English</button>
+      <button name="value" value="fr-CA" lang="fr-CA" aria-pressed="{{ 'true' if layout.locale == 'fr-CA' else 'false' }}">Français</button>
+    </form>
+    {% include "i18n-edit.jinja" %}
+  </footer>
+</body>
+</html>

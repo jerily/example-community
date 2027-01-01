@@ -1,8 +1,0 @@
-{% extends "page.html.jinja" %}
-{% block body %}
-<section class="home-sheet" aria-label="{{ title }}">
-  <img class="yard-illustration" src="/yard.svg" alt="" width="520" height="520">
-  <div class="home-document">{{ markdown_html|safe }}</div>
-  {% if show_edit_controls %}<p class="page-tools"><a href="{{ edit_url }}">Edit this page ↗</a></p>{% endif %}
-</section>
-{% endblock %}
