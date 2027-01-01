@@ -1,0 +1,32 @@
+{
+  "format": "ttrek-web-app/1",
+  "layoutContexts": {"layout-yard.jinja": "::app::yard_layout"},
+  "mounts": [
+    {"package": "ttrek-web-prefs", "prefix": "/prefs"},
+    {"package": "ttrek-web-user", "id": "accounts", "prefix": "/user", "settings": {
+      "enabled_flows": "password-login,email-login", "login_after_email_verification": true
+    }},
+    {"package": "ttrek-web-files", "id": "wiki_files", "prefix": "/wiki/files"},
+    {"package": "ttrek-web-files", "id": "blog_files", "prefix": "/blog/files"},
+    {"package": "ttrek-web-files", "id": "forum_files", "prefix": "/forum/files"},
+    {"package": "ttrek-web-wiki", "id": "wiki", "prefix": "/wiki", "settings": {
+      "content_dir": "content/wiki", "wiki_allow_create": true
+    }},
+    {"package": "ttrek-web-blog", "id": "blog", "prefix": "/blog", "settings": {
+      "content_dir": "content/blog", "blog_allow_create": true
+    }},
+    {"package": "ttrek-web-forum", "id": "forum", "prefix": "/forum", "settings": {
+      "title": "Discussions", "moderation": false, "posting_captcha": false
+    }},
+    {"package": "ttrek-web-i18n", "id": "languages", "prefix": "/i18n", "settings": {
+      "i18n_locales": "en,fr-CA"
+    }},
+    {"package": "ttrek-web-admin-console", "id": "admin", "prefix": "/admin"}
+  ],
+  "routes": [{
+    "id": "home", "summary": "Plan a visit and catch up with the garden.",
+    "methods": ["GET"], "path": "/", "handler": ["::app::home"],
+    "operations": {"GET": "api/home.json"}
+  }],
+  "cdn": {"files": ["public/style.css", "public/yard.svg"]}
+}

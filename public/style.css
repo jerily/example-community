@@ -1,0 +1,109 @@
+:root {
+  color-scheme: light;
+  --ink: #254736;
+  --muted: #546754;
+  --paper: #faf7ee;
+  --soft: #edf0df;
+  --line: #cfd7c2;
+  --background: 45 55% 96%;
+  --foreground: 150 31% 21%;
+  --primary: 145 33% 26%;
+  --ring: 145 30% 35%;
+  --border: 85 19% 73%;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.65 system-ui, sans-serif; }
+a { color: inherit; text-underline-offset: .25em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid #aa5a25; outline-offset: 4px; }
+.skip-link { position: absolute; top: -6rem; left: 1rem; padding: 1rem; background: white; z-index: 20; }
+.skip-link:focus { top: 1rem; }
+.yard-header, .yard-footer, main { max-width: 1180px; margin: auto; padding-inline: clamp(20px, 5vw, 52px); }
+.yard-header, .yard-footer, .yard-header nav, .invitations, .actions {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 1rem 2rem;
+}
+.yard-header, .yard-footer { padding-block: 24px; font-size: 15px; }
+.yard-header { border-bottom: 1px solid var(--line); }
+.yard-header a { text-decoration: none; }
+.yard-header nav a:hover { text-decoration: underline; }
+.yard-brand { display: flex; align-items: center; gap: 10px; font: bold 29px/1 Georgia, serif; margin-right: auto; letter-spacing: -.04em; }
+.yard-brand span { font-size: 42px; color: #5b7648; }
+.yard-footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+.yard-footer > span { margin-right: auto; }
+.languages { display: flex; gap: 10px; }
+.languages button { font: inherit; color: inherit; padding: 6px; border: 0; background: none; cursor: pointer; }
+.languages button[aria-pressed=true] { color: var(--ink); text-decoration: underline; text-underline-offset: .4em; font-weight: bold; }
+
+main { min-height: 70vh; padding-block: 42px 72px; overflow-wrap: anywhere; }
+h1, h2, h3 { font-family: Georgia, serif; font-weight: normal; line-height: 1.12; letter-spacing: -.035em; }
+h1 { font-size: clamp(36px, 4vw, 54px); }
+h2 { font-size: clamp(28px, 3vw, 36px); }
+.kicker, .eyebrow { color: var(--muted); font: 650 12px/1.5 system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+.welcome, .dispatches { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 76px); }
+.welcome { align-items: center; padding-bottom: 36px; }
+.welcome h1 { font-size: clamp(50px, 6.3vw, 82px); letter-spacing: -.058em; line-height: 1; text-wrap: balance; margin: 24px 0; max-width: 12ch; }
+.welcome img { width: 100%; height: auto; }
+.welcome p:not(.kicker) { color: var(--muted); font-size: 18px; line-height: 1.75; }
+.invitations { margin-top: 30px; font-size: 15px; }
+.button, main > form .actions button { display: inline-block; background: var(--ink); color: white; padding: 12px 20px; border-radius: 6px; border: 0; font: 600 15px/1.5 system-ui, sans-serif; text-decoration: none; cursor: pointer; }
+.button:hover, main > form .actions button:hover { background: #40633f; }
+.schedule { padding: clamp(18px, 4vw, 42px); background: var(--soft); border-radius: 12px; }
+.schedule > :first-child { margin-top: 0; }
+.schedule > :last-child { margin-bottom: 0; }
+.schedule h2 { margin: 10px 0 24px; }
+.schedule p:not(.kicker) { font-size: 15px; }
+main table { border-collapse: collapse; width: 100%; font-size: 15px; }
+main :is(th, td) { padding: 14px 14px 14px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.schedule td:first-child { font-weight: 600; width: 25%; }
+.schedule th { color: var(--muted); font-size: 13px; }
+.dispatches { margin-top: 36px; }
+.dispatches h2 a, .dispatches li a { text-decoration: none; }
+.dispatches a:hover { text-decoration: underline; }
+.dispatches ul { list-style: none; padding: 0; border-top: 1px solid var(--line); }
+.dispatches li { padding: 16px 0; border-bottom: 1px solid var(--line); }
+.dispatches time { display: block; color: var(--muted); font-size: 13px; }
+.dispatches li a { font: 22px/1.3 Georgia, serif; }
+
+/* Content indexes, articles and editorial forms share the site's type scale. */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 18px; margin-top: 28px; }
+.card { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 8px; background: #fffdf7; padding: 26px; text-decoration: none; }
+.card:hover { border-color: var(--ink); }
+.card h2 { font-size: 28px; }
+.card > span:last-child { margin-top: auto; text-decoration: underline; font-size: 14px; }
+main > :is(article, .actions, details, .eyebrow) { max-width: 740px; margin-inline: auto; }
+main > article { line-height: 1.8; font-size: 18px; }
+main > article :is(img, video) { max-width: 100%; height: auto; }
+main > article blockquote { margin-inline: 0; padding: 8px 24px; background: var(--soft); border-left: 4px solid var(--ink); }
+main > article pre { overflow: auto; }
+main > details { margin-top: 32px; border-top: 1px solid var(--line); padding: 20px 0; }
+main > details summary { cursor: pointer; }
+.libraries { margin-bottom: 18px; text-align: right; }
+main > form > label { display: grid; gap: 6px; margin-block: 16px; }
+main > form :is(input[type=date], input[name=title], input[name=slug], textarea) {
+  padding: 12px; border: 1px solid var(--line); width: 100%; font: inherit; border-radius: 5px;
+}
+main > form .actions { margin-top: 24px; }
+.account-panel { --account-accent: var(--ink); --account-subtle: var(--soft); }
+
+@media (max-width: 790px) {
+  .yard-header { justify-content: space-between; gap: 16px 8px; }
+  .yard-brand { font-size: 24px; gap: 6px; }
+  .yard-brand span { font-size: 32px; }
+  .yard-header nav { order: 3; width: 100%; justify-content: space-between; gap: 8px; }
+  .yard-account { max-width: 48%; font-size: 13px; }
+  main { padding-block: 28px 48px; }
+  .welcome, .dispatches { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .welcome img { max-width: 350px; justify-self: center; }
+  .welcome h1 { font-size: clamp(44px, 12vw, 64px); }
+  .welcome p:not(.kicker) { font-size: 16px; }
+  .schedule table { font-size: 14px; }
+  .schedule :is(th, td) { padding-right: 8px; }
+  .dispatches { margin-top: 16px; }
+}
+@media (max-width: 560px) {
+  .schedule :is(table, tbody, tr, td) { display: block; }
+  .schedule thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .schedule td, .schedule td:first-child { padding: 0; border: none; width: auto; }
+  .schedule tr { padding: 14px 0; border-block-start: 1px solid var(--line); }
+  .schedule td:nth-child(2) { color: var(--muted); font-style: italic; }
+}

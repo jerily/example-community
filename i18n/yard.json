@@ -1,0 +1,16 @@
+{
+  "entries": [
+    {"key":"skip", "translations":{"en":"Skip to content", "fr-CA":"Aller au contenu"}},
+    {"key":"forum", "translations":{"en":"Discussions", "fr-CA":"Discussions"}},
+    {"key":"handbook", "translations":{"en":"Handbook", "fr-CA":"Guide pratique"}},
+    {"key":"journal", "translations":{"en":"Journal", "fr-CA":"Journal"}},
+    {"key":"my_files", "translations":{"en":"My files", "fr-CA":"Mes fichiers"}},
+    {"key":"visit", "translations":{"en":"Plan a visit", "fr-CA":"Planifier une visite"}},
+    {"key":"tagline", "translations":{"en":"Neighbourhood garden & workshop", "fr-CA":"Jardin et atelier de quartier"}},
+    {"key":"join", "translations":{"en":"Join the yard", "fr-CA":"Nous rejoindre"}},
+    {"key":"talk", "translations":{"en":"Start a discussion", "fr-CA":"Lancer une discussion"}},
+    {"key":"recent", "translations":{"en":"Around the table", "fr-CA":"Autour de la table"}},
+    {"key":"news", "translations":{"en":"Letters from the yard", "fr-CA":"Nouvelles du jardin"}},
+    {"key":"hours", "translations":{"en":"This week", "fr-CA":"Cette semaine"}}
+  ]
+}
